@@ -28,20 +28,18 @@ class UserSeeder extends Seeder
 
         // Usuario Super Admin - Dan
         $dan = User::create([
-            'name'      => 'Dan',
-            'last_name' => 'Muñoz',
-            'email'     => 'dan@gmail.com',
+            'name'      => 'Super',
+            'last_name' => 'admin',
+            'email'     => 'super@gmail.com',
             'password'  => Hash::make('password'),
         ]);
         $dan->roles()->attach($superAdminRole->id);
 
         // 5 admins detallados
         $admins = [
-            ['name' => 'John',      'last_name' => 'Muñoz',    'email' => 'john@gmail.com'],
-            ['name' => 'Alexandra', 'last_name' => 'Navarro',  'email' => 'alexandra@gmail.com'],
-            ['name' => 'Nicolás',   'last_name' => 'Muñoz',    'email' => 'nicolas@gmail.com'],
-            ['name' => 'Gabriel',   'last_name' => 'Chilito',  'email' => 'gabriel@gmail.com'],
-            ['name' => 'Wilber',    'last_name' => 'Anacona',  'email' => 'wilber@gmail.com'],
+            ['name' => 'Dan',   'last_name' => 'Muñoz',    'email' => 'dan@gmail.com'],
+            ['name' => 'Lina',      'last_name' => 'Bambague',    'email' => 'lina@gmail.com'],
+            ['name' => 'Camilo', 'last_name' => 'Piñares',  'email' => 'camilo@gmail.com'],
         ];
 
         foreach ($admins as $admin) {
