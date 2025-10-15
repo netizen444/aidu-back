@@ -7,6 +7,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\AchievementController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentGroupController;
 
 //Public routes
 Route::post('auth/login', [AuthController::class, 'login']);
@@ -27,8 +28,19 @@ Route::middleware('auth:api')->group(function () {
         Route::apiResource('users', UserController::class);
     });
 
-    //Achievements route
+    // Achievements route
     Route::apiResource('achievements', AchievementController::class);
-    
+
+    // StudentGroup routes
+    Route::prefix('student-groups')->group(function () {
+        Route::get('group/{group_id}', [StudentGroupController::class, 'indexByGroup']);
+        Route::get('student/{student_id}', [StudentGroupController::class, 'indexByStudent']);
+        Route::post('/', [StudentGroupController::class, 'store']);
+        Route::match(['put', 'patch'], '{id}', [StudentGroupController::class, 'updateStatus']);
+        Route::delete('{id}', [StudentGroupController::class, 'destroy']);
+    });
+
+
+
     // authenticated routes
 });
