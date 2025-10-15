@@ -3,17 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Models\Achievement;
+use Illuminate\Http\Request;
 use App\Http\Requests\StoreAchievementRequest;
 use App\Http\Requests\UpdateAchievementRequest;
+use App\Services\AchievementService;
 
 class AchievementController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+    protected AchievementService $achievementService;
+
+    public function __construct(AchievementService $achievementService)
+    {
+        $this->achievementService = $achievementService;
+    }
+
     public function index()
     {
-        //
+        $achievements = $this->achievementService->getAll();
+        return response()->json($achievements);
     }
 
     /**
@@ -21,7 +31,7 @@ class AchievementController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
@@ -29,7 +39,11 @@ class AchievementController extends Controller
      */
     public function store(StoreAchievementRequest $request)
     {
-        //
+        $achievement = $this->achievementService->store($request->validated());
+        return response()->json([
+            'message' => 'Logro creado correctamente',
+            'data' => $achievement
+        ], 201);
     }
 
     /**
@@ -37,7 +51,7 @@ class AchievementController extends Controller
      */
     public function show(Achievement $achievement)
     {
-        //
+        return response()->json(['data' => $achievement]);
     }
 
     /**
@@ -53,7 +67,11 @@ class AchievementController extends Controller
      */
     public function update(UpdateAchievementRequest $request, Achievement $achievement)
     {
-        //
+        $achievement = $this->achievementService->update($achievement, $request->validated());
+        return response()->json([
+            'message' => 'Logro actualizado correctamente',
+            'data' => $achievement
+        ]);
     }
 
     /**
@@ -61,6 +79,7 @@ class AchievementController extends Controller
      */
     public function destroy(Achievement $achievement)
     {
-        //
+        $this->achievementService->delete($achievement);
+        return response()->json(['message' => 'Logro eliminado correctamente']);
     }
 }

@@ -11,7 +11,7 @@ class StoreAchievementRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,12 @@ class StoreAchievementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'student_id' => 'required|exists:users,id',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'points' => 'integer|min:0',
+            'level' => 'required|in:bronze,silver,gold,platinum',
+            'earned_at' => 'nullable|date'
         ];
     }
 }
