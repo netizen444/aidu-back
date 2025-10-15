@@ -14,6 +14,9 @@ class Role extends Model
         'display_name',
     ];
 
+    // Laravel actualizará automáticamente created_at y updated_at
+    public $timestamps = true;
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'role_user')

@@ -32,6 +32,9 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    // Laravel actualizará automáticamente created_at y updated_at
+    public $timestamps = true;
+
     // JWT
     public function getJWTIdentifier()
     {
